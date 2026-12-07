@@ -547,3 +547,111 @@ a.card:hover{box-shadow:var(--sh2);transform:translateY(-3px);border-color:trans
   .hdr,.subnav,.ftr,.hero-search,.btns,.quote-bar{display:none!important}
   section{padding:20px 0}
 }
+
+/* ================= Scenele 3D (three.js) ================= */
+.c3d{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;outline:none}
+.trage .c3d{cursor:grabbing}
+.l3d{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.l3d>*{position:absolute;left:0;top:0;will-change:transform;pointer-events:auto}
+.trage3d{display:none;align-items:center;gap:6px;font-size:.78rem;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.7);pointer-events:none}
+.trage3d svg{width:14px;height:14px}
+.are-3d>.trage3d,.mod-3d>.trage3d{display:inline-flex;position:absolute;left:50%;bottom:10px;transform:translateX(-50%);white-space:nowrap}
+.trage3d.static{color:var(--grey);margin-right:14px}
+.are-3d~p .trage3d.static,.cfg-vis:has(.are-3d) .trage3d.static{display:inline-flex}
+.chip3d{display:flex;align-items:center;gap:10px;background:#fff;color:#10261a;border-radius:14px;padding:8px 14px 8px 10px;box-shadow:0 8px 22px rgba(2,26,13,.32);white-space:nowrap;line-height:1.15;pointer-events:none!important}
+.chip3d i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 5px rgba(0,0,0,.06)}
+.chip3d small{display:block;font-size:.74rem;font-weight:600;color:#5c6b62}
+.chip3d b{font-size:1.05rem;font-weight:800}
+.chip3d.mic{padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:700;box-shadow:0 5px 14px rgba(2,26,13,.3)}
+.chip3d.nou{animation:chipnou .7s ease-out}
+@keyframes chipnou{0%{box-shadow:0 0 0 0 rgba(255,213,79,.95);background:#ffd54f}100%{box-shadow:0 0 0 22px rgba(255,213,79,0);background:#fff}}
+/* prima pagină */
+.scena3d{position:relative;width:100%;max-width:680px;display:flex;justify-content:center}
+.scena3d.are-3d{aspect-ratio:1/.86;max-height:520px}
+.scena3d.are-3d>svg{display:none}
+/* schema sistemului */
+.sistem3d{position:relative}
+.sistem3d.are-3d{aspect-ratio:16/10.2;max-width:1180px;margin:0 auto;background:radial-gradient(60% 60% at 50% 55%,#f3f8f4 0%,#e3ece5 70%,#dbe6de 100%);border-radius:var(--r2);overflow:hidden}
+.sistem3d.are-3d>svg{display:none}
+.sistem3d.are-3d>.trage3d{color:var(--grey)}
+.nod3d{display:block;text-align:center;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:6px 12px;line-height:1.2;white-space:nowrap;color:var(--ink);box-shadow:0 4px 12px rgba(5,43,24,.08);transition:border-color .2s,box-shadow .2s}
+.nod3d b{display:block;font-size:.92rem;font-weight:800}
+.nod3d small{display:block;font-size:.72rem;font-weight:600;color:var(--grey)}
+a.nod3d:hover{border-color:var(--brand);color:var(--deep);box-shadow:0 6px 18px rgba(0,164,79,.22)}
+.nod3d.punctat{border-style:dashed;border-color:#9aa8a0}
+.nod3d.centru{background:var(--deep2);border-color:var(--deep2);color:#fff;pointer-events:none}
+.nod3d.centru small{color:var(--mint)}
+/* pagina de produs */
+.p3d{position:absolute;inset:0;display:none}
+.mod-3d .p3d{display:block}
+.mod-3d>img[data-main]{visibility:hidden}
+.mod-3d>.trage3d{color:var(--grey)}
+.thumbs .t3d{display:none;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--deep2);font-size:.72rem}
+.thumbs .t3d svg{width:26px;height:26px}
+.are-3d-ok .thumbs .t3d{display:flex}
+.thumbs.doar-3d{display:none}
+.are-3d-ok .thumbs.doar-3d{display:flex}
+/* banda spre configurator, din prima pagină */
+.cfg-band{display:flex;align-items:center;gap:26px;background:linear-gradient(100deg,var(--deep) 0%,var(--deep2) 60%,#12633a 100%);color:#e4f3ea;border-radius:var(--r2);padding:28px 34px;transition:transform .2s,box-shadow .2s}
+.cfg-band:hover{color:#fff;transform:translateY(-2px);box-shadow:var(--sh2)}
+.cfg-band .ic{flex:none;width:68px;height:68px;border-radius:18px;background:rgba(155,227,177,.14);color:var(--mint);display:flex;align-items:center;justify-content:center}
+.cfg-band .ic svg{width:36px;height:36px}
+.cfg-band .txt{flex:1;display:flex;flex-direction:column;gap:4px}
+.cfg-band .kicker{color:var(--yellow);margin:0}
+.cfg-band b{font-size:clamp(1.3rem,2.2vw,1.75rem);font-weight:800;color:#fff;line-height:1.2}
+.cfg-band b em{font-style:normal;color:var(--mint)}
+.cfg-band .p{color:#cde8d6;max-width:70ch}
+.cfg-band .btn{flex:none}
+/* configuratorul */
+.cfg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(340px,.75fr);gap:36px;align-items:start}
+.cfg-vis{position:sticky;top:calc(var(--hdr) + 18px)}
+.cfg-3d{position:relative;aspect-ratio:4/3.1;border-radius:var(--r2);overflow:hidden;background:radial-gradient(900px 520px at 60% 40%,#236c3c 0%,#0d4024 55%,#062a17 100%);display:flex;align-items:center;justify-content:center}
+.cfg-3d>img{max-width:70%;max-height:80%}
+.cfg-3d.are-3d>img{display:none}
+.cfg-vis>p{margin:10px 2px 0;color:var(--grey)}
+.cfg-panou form{display:flex;flex-direction:column;gap:14px}
+.cfg-baza{display:flex;gap:10px;align-items:flex-start;background:var(--tint);border-radius:var(--r);padding:14px 16px;margin:0;font-size:.95rem}
+.cfg-baza svg{width:20px;height:20px;color:var(--brand);flex:none;margin-top:2px}
+.cfg-preset{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:700;font-size:.92rem}
+.cfg fieldset{border:1.5px solid var(--line);border-radius:var(--r);padding:12px 16px 14px;margin:0;min-width:0}
+.cfg legend{display:flex;align-items:center;gap:8px;font-weight:800;padding:0 8px;font-size:1.02rem}
+.cfg legend i{width:12px;height:12px;border-radius:50%}
+.cfg fieldset>p{margin:6px 0 0}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+.opt input{width:19px;height:19px;accent-color:var(--brand);flex:none;margin-top:2px}
+.opt b{display:block;font-weight:700;line-height:1.3}
+.opt small{display:block;color:var(--grey);font-size:.84rem}
+.opt-rand{display:flex;flex-wrap:wrap;gap:4px 22px}
+.opt-rand.doi{display:grid;grid-template-columns:1fr 1fr}
+.cfg-rezumat{background:var(--deep2);color:#e4f3ea;border-radius:var(--r2);padding:24px;margin-top:20px}
+.cfg-rezumat h2{color:#fff;font-size:1.3rem;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.cfg-rezumat h2 span{font-size:.86rem;font-weight:600;color:var(--mint)}
+.cfg-rezumat ul{list-style:none;margin:0 0 16px;padding:0}
+.cfg-rezumat li{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.cfg-rezumat li .q{color:var(--mint);font-weight:700;flex:none;min-width:2.2em}
+.cfg-rezumat li a{color:#fff;font-weight:700;flex:1}
+.cfg-rezumat li a:hover{color:var(--mint)}
+.cfg-rezumat code{font-size:.8rem;color:#b9d6c3;font-family:inherit;letter-spacing:.03em}
+.cfg-kit{background:rgba(255,213,79,.14);border-left:3px solid var(--yellow);border-radius:0 10px 10px 0;padding:10px 12px;font-size:.88rem;margin:0 0 16px}
+.cfg-rezumat .btn{width:100%;justify-content:center}
+@media (max-width:1020px){
+  .cfg{grid-template-columns:1fr}
+  .cfg-vis{position:static}
+  .cfg-band{flex-wrap:wrap}
+  .cfg-band .txt{flex-basis:60%}
+}
+@media (max-width:640px){
+  .scena3d.are-3d{aspect-ratio:1/.8}
+  .chip3d{padding:5px 10px 5px 8px;gap:7px;border-radius:11px}
+  .chip3d small{font-size:.66rem}.chip3d b{font-size:.88rem}
+  .chip3d.mic{font-size:.68rem;padding:4px 8px}
+  .cfg-band{padding:22px}.cfg-band .ic{display:none}
+  .cfg-3d{aspect-ratio:1/.9}
+  .opt-rand.doi{grid-template-columns:1fr}
+}
+
+.linie3d{height:0;border-top:1.5px dashed rgba(255,255,255,.7);transform-origin:0 0;pointer-events:none!important}
+.pct3d{width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid #fff;box-shadow:0 0 0 4px rgba(255,255,255,.22);pointer-events:none!important}
+.scena3d .l3d{overflow:visible}
+.nav>a{white-space:nowrap}
+@media (max-width:1180px){.nav>a.n-config{display:none}.nod3d{padding:4px 8px;border-radius:9px}.nod3d b{font-size:.78rem}.nod3d small{font-size:.62rem}}

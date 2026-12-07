@@ -108,6 +108,7 @@
     hero.addEventListener("mouseenter", function () { clearInterval(iv); });
     hero.addEventListener("mouseleave", play);
     hero.addEventListener("focusin", function () { clearInterval(iv); });
+    hero.addEventListener("touchstart", function () { clearInterval(iv); }, { passive: true });
   }
 
   /* ---------- Pagina de produs ---------- */
@@ -181,7 +182,10 @@
   if (form) {
     var L = {}; try { L = JSON.parse(form.getAttribute("data-labels") || "{}"); } catch (e) { L = {}; }
     var pre = (new URLSearchParams(location.search).get("produse") || "").split(",").filter(Boolean);
-    $$("input[name=p]", form).forEach(function (c) { if (pre.indexOf(c.value) >= 0) c.checked = true; });
+    var preQ = {}; pre = pre.map(function (x) { var p = x.split(":"); if (p[1] > 1) preQ[p[0]] = parseInt(p[1], 10); return p[0]; });
+    $$("input[name=p]", form).forEach(function (c) {
+      if (pre.indexOf(c.value) >= 0) { c.checked = true; var q = $("[data-qty]", c.closest("label")); if (q && preQ[c.value]) q.value = preQ[c.value]; }
+    });
     var err = $("[data-err]", form), msg = $("[data-msg]", form), src = $("[data-copy-src]", form);
     form.addEventListener("submit", function (e) {
       e.preventDefault();
