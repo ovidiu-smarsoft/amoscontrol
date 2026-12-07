@@ -1,0 +1,87 @@
+# Publicarea automata a site-ului AMOS pe serverul de gazduire, prin FTPS (legatura criptata, portul 21).
+#
+# Porneste singura la fiecare trimitere pe ramura main (adica dupa publica_pe_github.cmd) si se poate porni
+# si de mana: GitHub > Actions > "Publicare pe FTP" > Run workflow.
+#
+# Datele de conectare NU sunt in acest fisier. Stau in depozit, la
+# Settings > Secrets and variables > Actions:  FTP_SERVER (doar numele serverului, de ex. server.exemplu.ro),
+# FTP_USERNAME, FTP_PASSWORD.
+#
+# Ce urca: tot continutul depozitului (site-ul), fara fisierele Git si fara .nojekyll. Dupa prima rulare urca
+# doar fisierele schimbate si sterge de pe server fisierele sterse din depozit (tine evidenta in fisierul
+# .ftp-deploy-sync-state.json de pe server). Nu sterge niciodata fisiere pe care nu le-a urcat ea.
+name: Publicare pe FTP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# o singura publicare o data; a doua asteapta sa se termine prima
+concurrency:
+  group: publicare-ftp
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicare:
+    name: Urca site-ul pe server
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Ia fisierele din depozit
+        uses: actions/checkout@v6
+
+      # Se conecteaza cu datele din secrete (fara sa urce nimic) si se uita unde intra contul FTP:
+      # direct in folderul site-ului (public_html) sau deasupra lui. Opreste publicarea cu un mesaj clar
+      # daca serverul, utilizatorul sau parola sunt gresite.
+      - name: Verifica legatura si gaseste folderul site-ului
+        id: folder
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -u
+          if [ -z "${FTP_SERVER}" ] || [ -z "${FTP_USERNAME}" ] || [ -z "${FTP_PASSWORD}" ]; then
+            echo "::error::Lipseste unul din secretele FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          case "${FTP_SERVER}" in
+            *://*|*/*|*" "*)
+              echo "::error::FTP_SERVER trebuie sa contina doar numele serverului (de ex. server.exemplu.ro), fara ftp:// si fara /."
+              exit 1
+              ;;
+          esac
+          if ! lista=$(curl --silent --show-error --ssl-reqd --connect-timeout 20 --max-time 90 \
+                 --user "${FTP_USERNAME}:${FTP_PASSWORD}" "ftp://${FTP_SERVER}/" 2> eroare.txt); then
+            echo "::error::Conectarea la serverul FTP nu a reusit. Verificati secretele FTP_SERVER, FTP_USERNAME si FTP_PASSWORD."
+            head -n 5 eroare.txt
+            exit 1
+          fi
+          if printf '%s\n' "${lista}" | tr -d '\r' | awk '{print $NF}' | grep -qx 'public_html'; then
+            echo "dir=public_html/" >> "${GITHUB_OUTPUT}"
+            echo "Contul FTP intra deasupra folderului public_html: site-ul se urca in public_html/."
+          else
+            echo "dir=./" >> "${GITHUB_OUTPUT}"
+            echo "Contul FTP intra direct in folderul site-ului: site-ul se urca acolo."
+          fi
+
+      - name: Urca fisierele schimbate
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          security: strict
+          local-dir: ./
+          server-dir: ${{ steps.folder.outputs.dir }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .nojekyll
